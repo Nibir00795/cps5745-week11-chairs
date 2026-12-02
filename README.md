@@ -3,8 +3,9 @@
 CPS 5745 Week 11 activity, Md Jonayed Hossain Chowdhury. A Flask page that shows five ModelNet40
 chair meshes in a Three.js viewer beside three linked D3 charts of the Kaggle IKEA Furniture data.
 
-- **Live app:** _add the Render URL here after deploying_
-- **Colab notebook:** _add the shared link here_
+- **Live app:** https://cps5745-chairs-ikea.onrender.com/
+- **Colab notebook:** https://colab.research.google.com/drive/1bEl2xSR4qsXvBv6YWfv6k0XpQQkeOS2q?usp=sharing
+- **Source:** https://github.com/Nibir00795/cps5745-week11-chairs
 
 ## What the page shows
 
