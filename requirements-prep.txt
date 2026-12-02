@@ -1,0 +1,4 @@
+# Only needed to rebuild data/ from the raw files (prep/*.py), not to run the app.
+trimesh==5.2.2
+numpy
+pandas

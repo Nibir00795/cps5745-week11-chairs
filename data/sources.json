@@ -1,0 +1,61 @@
+{
+  "meshes": {
+    "dataset": "ModelNet40 (Wu et al., 3D ShapeNets, CVPR 2015)",
+    "dataset_url": "https://modelnet.cs.princeton.edu/",
+    "folder": "https://drive.google.com/drive/folders/1i8I1LW76CKk8ZkmxFJRdoC1e-qOMSxCi",
+    "units": "model units; physical scale is not established"
+  },
+  "ikea": {
+    "title": "IKEA Furniture (Kaggle)",
+    "url": "https://www.kaggle.com/datasets/ahmedkallam/ikea-sa-furniture-web-scraping",
+    "file": "IKEA_SA_Furniture_Web_Scrapings_sss.csv",
+    "sha256": "7ae332a5b8452f558df5360292327dce03ffe63ba261c3812a8c4c53d27acf57",
+    "license": "Kaggle lists 'Other (specified in description)'; no specific license is stated",
+    "snapshot": "furniture category of IKEA Saudi Arabia (ikea.com/sa) as of 2020-04-20",
+    "version": "single version, last updated 2020 on Kaggle",
+    "downloaded": "2026-12-02",
+    "rows_raw": 3694,
+    "rows_clean": 3694,
+    "unique_products": 2962,
+    "columns": [
+      "item_id",
+      "name",
+      "category",
+      "item_type",
+      "price_sar",
+      "old_price_sar",
+      "sellable_online",
+      "other_colors",
+      "short_description",
+      "designer",
+      "width_cm",
+      "depth_cm",
+      "height_cm",
+      "link"
+    ],
+    "units": {
+      "price_sar": "Saudi riyals",
+      "old_price_sar": "Saudi riyals",
+      "width_cm": "cm",
+      "depth_cm": "cm",
+      "height_cm": "cm"
+    },
+    "missing": {
+      "width_cm": 589,
+      "depth_cm": 1463,
+      "height_cm": 988,
+      "designer": 143
+    },
+    "cleaning": [
+      "Dropped the unnamed index column (a row counter from the scrape).",
+      "Collapsed repeated spaces in short_description.",
+      "Set designer to missing in 143 rows where the field held an article number and product text instead of a name (a scrape error).",
+      "Parsed old_price ('SR 1,385') to a number in SAR; 'No old price' becomes missing. Pack prices such as 'SR 50/4 pack' keep the pack total.",
+      "Missing width, depth or height stay missing (never filled with 0 or an average).",
+      "Added item_type from the first phrase of short_description (chair, stool, bench, table-and-seating set, part or accessory, other). The 'Chairs' category mixes all of these, so proportion charts default to single chairs.",
+      "Kept 732 rows whose item_id also appears in another category: IKEA lists some products under two categories. No row repeats the same item_id and category."
+    ],
+    "matching": "No mesh is matched to a product: ModelNet40 files carry no IKEA identifier."
+  },
+  "prepared_on": "2026-12-02"
+}

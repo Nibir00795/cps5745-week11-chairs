@@ -1,0 +1,138 @@
+[
+  {
+    "category": "TV & media furniture",
+    "n": 190,
+    "n_with_dims": 126,
+    "price_q1": 45.0,
+    "price_median": 175.0,
+    "price_q3": 1015.0
+  },
+  {
+    "category": "Children's furniture",
+    "n": 124,
+    "n_with_dims": 95,
+    "price_q1": 98.75,
+    "price_median": 202.5,
+    "price_q3": 395.0
+  },
+  {
+    "category": "Bookcases & shelving units",
+    "n": 548,
+    "n_with_dims": 429,
+    "price_q1": 75.0,
+    "price_median": 310.0,
+    "price_q3": 695.0
+  },
+  {
+    "category": "Outdoor furniture",
+    "n": 216,
+    "n_with_dims": 125,
+    "price_q1": 103.0,
+    "price_median": 313.7,
+    "price_q3": 1080.0
+  },
+  {
+    "category": "Nursery furniture",
+    "n": 97,
+    "n_with_dims": 83,
+    "price_q1": 95.0,
+    "price_median": 350.0,
+    "price_q3": 595.0
+  },
+  {
+    "category": "Cabinets & cupboards",
+    "n": 292,
+    "n_with_dims": 228,
+    "price_q1": 93.5,
+    "price_median": 402.0,
+    "price_q3": 1242.0
+  },
+  {
+    "category": "Café furniture",
+    "n": 26,
+    "n_with_dims": 20,
+    "price_q1": 280.0,
+    "price_median": 424.5,
+    "price_q3": 595.0
+  },
+  {
+    "category": "Chairs",
+    "n": 481,
+    "n_with_dims": 278,
+    "price_q1": 175.0,
+    "price_median": 425.0,
+    "price_q3": 1495.0
+  },
+  {
+    "category": "Bar furniture",
+    "n": 47,
+    "n_with_dims": 34,
+    "price_q1": 245.0,
+    "price_median": 445.0,
+    "price_q3": 895.5
+  },
+  {
+    "category": "Trolleys",
+    "n": 28,
+    "n_with_dims": 27,
+    "price_q1": 173.0,
+    "price_median": 447.5,
+    "price_q3": 995.0
+  },
+  {
+    "category": "Chests of drawers & drawer units",
+    "n": 125,
+    "n_with_dims": 123,
+    "price_q1": 245.0,
+    "price_median": 460.0,
+    "price_q3": 920.0
+  },
+  {
+    "category": "Tables & desks",
+    "n": 612,
+    "n_with_dims": 374,
+    "price_q1": 295.0,
+    "price_median": 595.0,
+    "price_q3": 1391.25
+  },
+  {
+    "category": "Room dividers",
+    "n": 13,
+    "n_with_dims": 8,
+    "price_q1": 440.0,
+    "price_median": 725.0,
+    "price_q3": 1231.0
+  },
+  {
+    "category": "Sideboards, buffets & console tables",
+    "n": 23,
+    "n_with_dims": 23,
+    "price_q1": 497.5,
+    "price_median": 965.0,
+    "price_q3": 1522.5
+  },
+  {
+    "category": "Beds",
+    "n": 208,
+    "n_with_dims": 145,
+    "price_q1": 513.75,
+    "price_median": 1093.5,
+    "price_q3": 2003.25
+  },
+  {
+    "category": "Sofas & armchairs",
+    "n": 428,
+    "n_with_dims": 263,
+    "price_q1": 375.0,
+    "price_median": 1268.5,
+    "price_q3": 2995.0
+  },
+  {
+    "category": "Wardrobes",
+    "n": 236,
+    "n_with_dims": 210,
+    "price_q1": 1095.0,
+    "price_median": 1870.0,
+    "price_q3": 3001.25
+  }
+]

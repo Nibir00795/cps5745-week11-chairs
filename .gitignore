@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# The raw Kaggle CSV is not redistributed (no clear license); download it from Kaggle into data_raw/.
+data_raw/*.csv

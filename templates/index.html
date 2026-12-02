@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chairs, Meshes and IKEA Data</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='vendor/d3.min.js') }}"></script>
+<script type="importmap">
+{ "imports": { "three": "{{ url_for('static', filename='vendor/three.module.min.js') }}" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <h1>Five chairs in 3D, and what real chairs look like</h1>
+  <p class="lede">Five chair meshes from the ModelNet40 dataset sit beside {{ sources.ikea.rows_clean | default('the') }} IKEA
+    products scraped from IKEA Saudi Arabia. A mesh has no real size, because its coordinates are model units,
+    so the page compares only <strong>proportions</strong>: how tall a chair is for its width. Prices are in
+    Saudi riyals (SAR).</p>
+</header>
+
+<main>
+  <section class="card viewer-card" aria-labelledby="viewer-h">
+    <div class="card-head">
+      <h2 id="viewer-h">The five chairs</h2>
+      <span class="tag">ModelNet40 mesh</span>
+    </div>
+    <div class="selector" id="mesh-selector" role="group" aria-label="Choose a chair mesh"></div>
+    <div class="viewer-wrap">
+      <canvas id="viewer" aria-label="3D view of the selected chair. Drag to rotate, scroll to zoom."></canvas>
+      <div class="viewer-tools">
+        <button type="button" id="btn-wire" aria-pressed="false">Wireframe</button>
+        <button type="button" id="btn-box" aria-pressed="true">Bounding box</button>
+        <button type="button" id="btn-reset">Reset view</button>
+      </div>
+      <p class="viewer-error" id="viewer-error" hidden>3D view unavailable in this browser (WebGL is off). The measurements below still come from the mesh.</p>
+    </div>
+    <table class="measures" aria-describedby="units-note">
+      <caption>Measured from the mesh file</caption>
+      <tbody id="measures"></tbody>
+    </table>
+    <p class="note" id="units-note">Width = X, depth = Y, height = Z (Z is up). Lengths are in model units and
+      area in model units squared; they are not centimetres. Ratios are unit-free, which is why only ratios are
+      compared with IKEA data.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hist-h">
+    <div class="card-head">
+      <h2 id="hist-h">How tall for its width?</h2>
+      <span class="tag tag-data">IKEA data</span>
+    </div>
+    <p class="sub">Height ÷ width of every <span class="js-cat">Chairs</span> item of type <span class="js-type">chair</span> that lists both dimensions.
+      The red line is the selected mesh; grey ticks are the other four.</p>
+    <div class="chart" id="chart-hist"></div>
+    <p class="readout" id="hist-readout" aria-live="polite"></p>
+    <table class="measures hist-table" id="hist-table" aria-label="Each mesh's ratio against the IKEA distribution"></table>
+    <p class="note">A percentile compares shapes, not sizes. Each mesh's own ratio comes from its bounding box,
+      so arms, a tilted back or a base wider than the seat all change it.</p>
+  </section>
+
+  <section class="card wide" aria-labelledby="price-h">
+    <div class="card-head">
+      <h2 id="price-h">Price by category</h2>
+      <span class="tag tag-data">IKEA data</span>
+    </div>
+    <p class="sub">Bar = middle half of prices (25th to 75th percentile), dot = median, n = products. Log scale.
+      Click a category, or use the filters, to update the other two charts. The item-type filter matters: IKEA's
+      "Chairs" category also holds table-and-chair sets, stools, cushions and covers.</p>
+    <div class="filter-row">
+      <label for="cat-filter">Category filter</label>
+      <select id="cat-filter"></select>
+      <label for="type-filter">Item type</label>
+      <select id="type-filter"></select>
+      <label class="check"><input type="checkbox" id="only-near"> Highlight items within ±10% of the mesh ratio</label>
+    </div>
+    <div class="chart" id="chart-price"></div>
+  </section>
+
+  <section class="card wide" aria-labelledby="scatter-h">
+    <div class="card-head">
+      <h2 id="scatter-h">Width and height: <span class="js-cat">Chairs</span>, <span class="js-type">chair</span></h2>
+      <span class="tag tag-data">IKEA data</span>
+    </div>
+    <p class="sub">Each dot is one IKEA product (cm). The red line has the selected mesh's height-to-width
+      ratio: products on it share the mesh's proportions, whatever their size. Hover for details.</p>
+    <div class="chart" id="chart-scatter"></div>
+    <p class="readout" id="scatter-readout" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="sources">
+  <h2>Sources and units</h2>
+  <ul>
+    <li><strong>Meshes:</strong> five chairs from ModelNet40 (Wu et al., CVPR 2015), taken from the
+      <a href="{{ sources.meshes.folder }}" target="_blank" rel="noopener">instructor's ModelNet40 folder</a>;
+      each OFF file is checked against its SHA-256 before export. <a href="{{ sources.meshes.dataset_url }}" target="_blank" rel="noopener">ModelNet project page</a>.</li>
+    <li><strong>Furniture:</strong> <a href="{{ sources.ikea.url }}" target="_blank" rel="noopener">{{ sources.ikea.title }}</a>
+      ({{ sources.ikea.license }}; snapshot {{ sources.ikea.snapshot }}; downloaded {{ sources.ikea.downloaded }}).
+      {{ sources.ikea.rows_raw }} rows read, {{ sources.ikea.rows_clean }} kept. Dimensions in cm, prices in SAR.</li>
+    <li>No mesh is matched to an IKEA product: the files share a topic, not an identifier.
+      <a href="/api/sources">Full cleaning log (JSON)</a>.</li>
+  </ul>
+</footer>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script type="module" src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
